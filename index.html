@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVAONE — LAYER 2: RECOGNITION</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#000000',
+                        panel: '#0D0D11',
+                        panelHover: '#131319',
+                        border: 'rgba(255, 255, 255, 0.05)',
+                        borderActive: 'rgba(0, 210, 255, 0.3)',
+                        primaryText: '#FFFFFF',
+                        secondaryText: '#8E8E93',
+                        accent: '#00D2FF',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #000000;
+            background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.015) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Subtle ambient lighting system matching Stripe/OpenAI */
+        .ambient-radial-nebula {
+            background-image: 
+                radial-gradient(circle at 20% 15%, rgba(0, 210, 255, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.03) 0%, transparent 45%);
+        }
+
+        /* Focus rings for keyboard navigation accessibility */
+        *:focus-visible {
+            outline: 2px solid #00D2FF;
+            outline-offset: 2px;
+        }
+
+        /* Custom scrollbar to keep system feeling premium */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1C1C22;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2C2C35;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-primaryText min-h-screen flex flex-col justify-between relative selection:bg-accent/20 selection:text-accent">
+
+    <!-- Global ambient cosmic wash -->
+    <div class="fixed inset-0 pointer-events-none ambient-radial-nebula -z-10"></div>
+
+    <!-- 1. HERO HEADER -->
+    <header class="w-full max-w-7xl mx-auto px-6 pt-16 pb-12 relative z-10 flex flex-col items-center text-center">
+        <!-- Floating Small System Labels -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-panel/50 backdrop-blur-sm mb-6">
+            <span class="text-[10px] tracking-[0.25em] font-medium text-secondaryText uppercase">NovaOne</span>
+            <span class="w-[1px] h-2 bg-border"></span>
+            <span class="text-[10px] tracking-[0.25em] font-semibold text-accent uppercase">Layer 2</span>
+        </div>
+
+        <!-- Large Title -->
+        <h1 class="text-4xl md:text-6xl font-light tracking-tight text-white mb-6">
+            Recognition
+        </h1>
+
+        <!-- Subtitle/Description -->
+        <p class="text-sm md:text-base text-secondaryText max-w-2xl leading-relaxed font-light mb-10">
+            Recognition is the process of acknowledging meaningful human contributions before ownership, exchange, governance, or economic value are introduced.
+        </p>
+
+        <!-- Dynamic Enter/Skip link -->
+        <a href="#dashboard" class="group inline-flex items-center gap-2 text-xs font-mono tracking-wider text-accent hover:text-white transition-colors duration-200">
+            <span>EXPLORE ACKNOWLEDGMENT MATRIX</span>
+            <svg class="w-4 h-4 text-accent/60 group-hover:text-white transition-colors duration-200 transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+            </svg>
+        </a>
+    </header>
+
+    <!-- MAIN CONTENT FRAME -->
+    <main id="dashboard" class="w-full max-w-7xl mx-auto px-6 py-6 space-y-12 relative z-10">
+
+        <!-- 4. LIVE RECOGNITION DASHBOARD -->
+        <section aria-label="System telemetry dashboard">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Card 1: Recognized Contributions -->
+                <div class="bg-panel border border-border rounded-xl p-5 space-y-2">
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-secondaryText block">Recognized Items</span>
+                    <div class="flex items-baseline gap-2">
+                        <span id="metric-recognized" class="text-3xl font-light tracking-tight text-white">0</span>
+                        <span class="text-xs text-accent font-mono">/ TOTAL</span>
+                    </div>
+                    <div class="h-[1px] bg-border my-2"></div>
+                    <p class="text-[11px] text-secondaryText">Contributions elevated to system record.</p>
+                </div>
+
+                <!-- Card 2: Pending Contributions -->
+                <div class="bg-panel border border-border rounded-xl p-5 space-y-2">
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-secondaryText block">Pending Review</span>
+                    <div class="flex items-baseline gap-2">
+                        <span id="metric-pending" class="text-3xl font-light tracking-tight text-white">0</span>
+                        <span class="text-xs text-secondaryText font-mono">WAITING</span>
+                    </div>
+                    <div class="h-[1px] bg-border my-2"></div>
+                    <p class="text-[11px] text-secondaryText">Submissions waiting for verification.</p>
+                </div>
+
+                <!-- Card 3: Active Recognition Categories -->
+                <div class="bg-panel border border-border rounded-xl p-5 space-y-2">
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-secondaryText block">Verified Fields</span>
+                    <div class="flex items-baseline gap-2">
+                        <span id="metric-categories" class="text-3xl font-light tracking-tight text-white">0</span>
+                        <span class="text-xs text-secondaryText font-mono">/ 6 TOTAL</span>
+                    </div>
+                    <div class="h-[1px] bg-border my-2"></div>
+                    <p class="text-[11px] text-secondaryText">Distinct contribution classes recognized.</p>
+                </div>
+
+                <!-- Card 4: Recognition Rate -->
+                <div class="bg-panel border border-border rounded-xl p-5 space-y-2">
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-secondaryText block">Verification Rate</span>
+                    <div class="flex items-baseline gap-1">
+                        <span id="metric-rate" class="text-3xl font-light tracking-tight text-white">0</span>
+                        <span class="text-sm text-accent font-mono">%</span>
+                    </div>
+                    <div class="h-[1px] bg-border my-2"></div>
+                    <p class="text-[11px] text-secondaryText">Percentage of validated system input.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TWO-COLUMN RECOGNITION FLOW WORKSPACE -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- 2. CONTRIBUTION QUEUE (7 Columns on LG) -->
+            <section class="lg:col-span-7 space-y-6" aria-labelledby="queue-heading">
+                <div class="flex justify-between items-center border-b border-border pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <h2 id="queue-heading" class="text-sm font-semibold tracking-wider text-white uppercase">Pending Submissions Queue</h2>
+                        <span id="queue-badge" class="text-[10px] font-mono bg-white/5 border border-border px-1.5 py-0.5 rounded text-secondaryText">0</span>
+                    </div>
+                    <!-- Technical Utility Controls -->
+                    <button id="btn-reset" class="text-[10px] font-mono text-secondaryText hover:text-white transition-colors duration-200">
+                        // RESTORE SYSTEM SEEDS
+                    </button>
+                </div>
+
+                <!-- Queue Container -->
+                <div id="pending-queue-list" class="space-y-4">
+                    <!-- Dynamic rendering of pending contributions -->
+                </div>
+            </section>
+
+            <!-- 3. RECOGNITION WORKSPACE (5 Columns on LG, Sticky on Desktop) -->
+            <aside class="lg:col-span-5 lg:sticky lg:top-8 space-y-6" aria-labelledby="workspace-heading">
+                <div class="border-b border-border pb-3">
+                    <h2 id="workspace-heading" class="text-sm font-semibold tracking-wider text-white uppercase">Acknowledge Interface</h2>
+                </div>
+
+                <!-- Recognition Workspace Box -->
+                <div id="workspace-wrapper" class="bg-panel border border-border rounded-xl p-6 relative min-h-[380px] overflow-hidden transition-all duration-300">
+                    
+                    <!-- State A: Empty State -->
+                    <div id="workspace-empty" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center space-y-4">
+                        <div class="w-10 h-10 rounded-full border border-border flex items-center justify-center text-secondaryText">
+                            <svg class="w-4 h-4 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-semibold text-white uppercase tracking-wider mb-1">Awaiting Selection</h3>
+                            <p class="text-xs text-secondaryText max-w-xs mx-auto leading-relaxed">
+                                Select a pending contribution card from the queue to load verification parameters.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- State B: Selected Active Review Card -->
+                    <div id="workspace-active" class="hidden space-y-6">
+                        
+                        <!-- Metadata and description block -->
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <span id="active-emoji" class="text-lg"></span>
+                                    <span id="active-category" class="text-[10px] font-mono text-accent tracking-widest uppercase"></span>
+                                </div>
+                                <span class="text-[10px] text-secondaryText font-mono">ID: <span id="active-id"></span></span>
+                            </div>
+                            
+                            <h3 id="active-contributor" class="text-sm font-semibold text-white"></h3>
+                            
+                            <p id="active-description" class="text-xs text-secondaryText leading-relaxed font-light"></p>
+                            
+                            <div class="text-[9px] font-mono text-secondaryText flex gap-1.5 items-center">
+                                <span>SYSTEM SUBMITTED AT:</span>
+                                <span id="active-timestamp" class="text-white/60"></span>
+                            </div>
+                        </div>
+
+                        <!-- Spacer Line -->
+                        <div class="h-[1px] bg-border"></div>
+
+                        <!-- Recognition Vector Grid -->
+                        <div class="space-y-3">
+                            <label class="block text-[10px] uppercase tracking-widest text-secondaryText font-medium">Verify Recognition Vector</label>
+                            
+                            <div class="grid grid-cols-2 gap-3" id="options-matrix">
+                                <!-- Option 1: Useful -->
+                                <button type="button" data-option="Useful" class="option-pill text-left bg-black border border-border hover:border-borderActive rounded-lg p-2.5 transition-all duration-200 focus:outline-none">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="text-xs font-medium text-white">Useful</span>
+                                        <span class="text-xs">🔧</span>
+                                    </div>
+                                    <p class="text-[9px] text-secondaryText leading-tight">Practical utility value.</p>
+                                </button>
+
+                                <!-- Option 2: Innovative -->
+                                <button type="button" data-option="Innovative" class="option-pill text-left bg-black border border-border hover:border-borderActive rounded-lg p-2.5 transition-all duration-200 focus:outline-none">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="text-xs font-medium text-white">Innovative</span>
+                                        <span class="text-xs">🚀</span>
+                                    </div>
+                                    <p class="text-[9px] text-secondaryText leading-tight">Novel breakthrough concepts.</p>
+                                </button>
+
+                                <!-- Option 3: High Quality -->
+                                <button type="button" data-option="High Quality" class="option-pill text-left bg-black border border-border hover:border-borderActive rounded-lg p-2.5 transition-all duration-200 focus:outline-none">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="text-xs font-medium text-white">High Quality</span>
+                                        <span class="text-xs">💎</span>
+                                    </div>
+                                    <p class="text-[9px] text-secondaryText leading-tight">Superior execution standard.</p>
+                                </button>
+
+                                <!-- Option 4: Educational -->
+                                <button type="button" data-option="Educational" class="option-pill text-left bg-black border border-border hover:border-borderActive rounded-lg p-2.5 transition-all duration-200 focus:outline-none">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="text-xs font-medium text-white">Educational</span>
+                                        <span class="text-xs">🎓</span>
+                                    </div>
+                                    <p class="text-[9px] text-secondaryText leading-tight">Teaching & clarity value.</p>
+                                </button>
+
+                                <!-- Option 5: Community Impact -->
+                                <button type="button" data-option="Community Impact" class="option-pill text-left bg-black border border-border hover:border-borderActive rounded-lg p-2.5 transition-all duration-200 focus:outline-none">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="text-xs font-medium text-white">Impact</span>
+                                        <span class="text-xs">🌍</span>
+                                    </div>
+                                    <p class="text-[9px] text-secondaryText leading-tight">Ecosystem alignment value.</p>
+                                </button>
+
+                                <!-- Option 6: Needs Revision -->
+                                <button type="button" data-option="Needs Revision" class="option-pill text-left bg-black border border-border hover:border-borderActive rounded-lg p-2.5 transition-all duration-200 focus:outline-none">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="text-xs font-medium text-white">Needs Revision</span>
+                                        <span class="text-xs">⚠️</span>
+                                    </div>
+                                    <p class="text-[9px] text-secondaryText leading-tight">Requires refinement cycles.</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Recognition Action Buttons -->
+                        <button id="btn-submit" disabled class="w-full inline-flex justify-center items-center gap-2 px-6 py-3 rounded-lg border border-border bg-black text-xs font-mono uppercase tracking-wider text-secondaryText transition-all duration-300 focus:outline-none">
+                            <span id="btn-submit-text">Recognize Contribution</span>
+                        </button>
+                    </div>
+
+                </div>
+            </aside>
+        </div>
+
+        <!-- RECOGNIZED ARCHIVE & TIMELINE SECTION -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-12 border-t border-border mt-12">
+            
+            <!-- RECOGNIZED CONTRIBUTIONS ARCHIVE (7 Columns) -->
+            <section class="lg:col-span-7 space-y-6" aria-labelledby="archive-heading">
+                <div class="flex justify-between items-center border-b border-border pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <h3 id="archive-heading" class="text-sm font-semibold tracking-wider text-white uppercase">Recognized Archive</h3>
+                        <span id="archive-badge" class="text-[10px] font-mono bg-white/5 border border-border px-1.5 py-0.5 rounded text-secondaryText">0</span>
+                    </div>
+                    <button id="btn-clear-archive" class="text-[10px] font-mono text-secondaryText hover:text-white transition-colors duration-200">
+                        // ERASE SYSTEM CACHE
+                    </button>
+                </div>
+
+                <!-- Archive Cards Grid -->
+                <div id="archive-cards-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Dynamic rendering of recognized items -->
+                </div>
+            </section>
+
+            <!-- 5. ACTIVITY TIMELINE (5 Columns) -->
+            <section class="lg:col-span-5 space-y-6" aria-labelledby="timeline-heading">
+                <div class="border-b border-border pb-3">
+                    <h3 id="timeline-heading" class="text-sm font-semibold tracking-wider text-white uppercase">Live Telemetry Feed</h3>
+                </div>
+
+                <div class="bg-panel border border-border rounded-xl p-6 min-h-[300px] relative overflow-hidden">
+                    <!-- State A: Empty timeline -->
+                    <div id="timeline-empty" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                        <p class="text-xs text-secondaryText">Telemetry stream quiet. Action execution cycles to populate timeline logs.</p>
+                    </div>
+
+                    <!-- State B: Filled timeline lists -->
+                    <div id="timeline-flow" class="space-y-6 relative border-l border-border pl-4 ml-2 hidden">
+                        <!-- Dynamic chronological feed nodes -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- 6. FOOTER -->
+    <footer class="w-full max-w-7xl mx-auto px-6 py-12 border-t border-border flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mt-16 relative z-10">
+        <div class="space-y-1">
+            <span class="text-xs font-mono tracking-[0.2em] font-medium text-white">NOVAONE // RECOGNITION CONSOLE MATRIX</span>
+            <p class="text-[10px] font-light text-secondaryText">Consensus Layer v0.2.1 • Dynamic Local Session Console</p>
+        </div>
+        <div class="text-left md:text-right max-w-xs space-y-1">
+            <p class="text-xs italic text-secondaryText font-light leading-relaxed">
+                "The first step is not ownership.<br>
+                The first step is participation."
+            </p>
+        </div>
+    </footer>
+
+    <!-- ELEGANT TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-8 right-8 bg-panel border border-accent/20 text-white px-5 py-4 rounded-xl shadow-[0_0_24px_rgba(0,210,255,0.08)] flex items-center gap-3 transition-all duration-300 transform translate-y-12 opacity-0 pointer-events-none z-50">
+        <div class="w-8 h-8 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-sm shrink-0">
+            ✓
+        </div>
+        <div>
+            <h5 class="text-xs font-semibold text-white uppercase tracking-wider">Contribution Acknowledged</h5>
+            <p class="text-[10px] text-secondaryText mt-0.5">Recognition metadata committed in local cache.</p>
+        </div>
+    </div>
+
+    <!-- CORE VANILLA JAVASCRIPT STATE ENGINE -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Static Seed Data containing realistic participants and contributions
+            const systemSeeds = [
+                {
+                    id: 'c-101',
+                    contributor: 'Elena Rostova',
+                    category: 'Knowledge',
+                    emoji: '📚',
+                    description: 'Drafted multi-agent state reconciliation matrices for distributed robotic swarm assembly nodes.',
+                    submittedAt: new Date(Date.now() - 3600000 * 1.5).toISOString(), // 1.5 Hours Ago
+                    status: 'Pending',
+                    recognitionOption: null,
+                    recognizedAt: null
+                },
+                {
+                    id: 'c-102',
+                    contributor: 'Marcus Vance',
+                    category: 'Infrastructure',
+                    emoji: '⚡',
+                    description: 'Engineered passive ambient heat-fluid exchange loops for high-density edge-compute structures.',
+                    submittedAt: new Date(Date.now() - 3600000 * 3.2).toISOString(), // 3.2 Hours Ago
+                    status: 'Pending',
+                    recognitionOption: null,
+                    recognizedAt: null
+                },
+                {
+                    id: 'c-103',
+                    contributor: 'Aria Chen',
+                    category: 'Creativity',
+                    emoji: '🎨',
+                    description: 'Constructed design token system layouts and structural UX framework mapping telemetry feeds.',
+                    submittedAt: new Date(Date.now() - 3600000 * 8.6).toISOString(), // 8.6 Hours Ago
+                    status: 'Pending',
+                    recognitionOption: null,
+                    recognizedAt: null
+                },
+                {
+                    id: 'c-104',
+                    contributor: 'Sven Lindstrom',
+                    category: 'Community',
+                    emoji: '🤝',
+                    description: 'Compiled localized support handbook facilitating node alignment inside geographical grid domains.',
+                    submittedAt: new Date(Date.now() - 3600000 * 18.1).toISOString(), // 18.1 Hours Ago
+                    status: 'Pending',
+                    recognitionOption: null,
+                    recognizedAt: null
+                },
+                {
+                    id: 'c-105',
+                    contributor: 'Dr. Tariq Al-Jamil',
+                    category: 'Problem Solving',
+                    emoji: '🧠',
+                    description: 'Fixed validate-packet stack leak vulnerability impacting continuous mesh coordinate systems.',
+                    submittedAt: new Date(Date.now() - 3600000 * 25.4).toISOString(), // 25.4 Hours Ago
+                    status: 'Pending',
+                    recognitionOption: null,
+                    recognizedAt: null
+                },
+                {
+                    id: 'c-106',
+                    contributor: 'Naomi West',
+                    category: 'Data Analysis',
+                    emoji: '📊',
+                    description: 'Synthesized correlation telemetry reports highlighting capacity patterns across storage clusters.',
+                    submittedAt: new Date(Date.now() - 3600000 * 42.0).toISOString(), // 42.0 Hours Ago
+                    status: 'Pending',
+                    recognitionOption: null,
+                    recognizedAt: null
+                }
+            ];
+
+            // Global Acknowledgment State Architecture
+            const state = {
+                contributions: [],
+                selectedId: null,
+                selectedOption: null,
+                timeline: []
+            };
+
+            // Option mapping emojis
+            const optionEmojis = {
+                'Useful': '🔧',
+                'Innovative': '🚀',
+                'High Quality': '💎',
+                'Educational': '🎓',
+                'Community Impact': '🌍',
+                'Needs Revision': '⚠️'
+            };
+
+            // DOM Query selectors
+            const pendingQueueList = document.getElementById('pending-queue-list');
+            const queueBadge = document.getElementById('queue-badge');
+            
+            const workspaceWrapper = document.getElementById('workspace-wrapper');
+            const workspaceEmpty = document.getElementById('workspace-empty');
+            const workspaceActive = document.getElementById('workspace-active');
+            
+            const activeEmoji = document.getElementById('active-emoji');
+            const activeCategory = document.getElementById('active-category');
+            const activeId = document.getElementById('active-id');
+            const activeContributor = document.getElementById('active-contributor');
+            const activeDescription = document.getElementById('active-description');
+            const activeTimestamp = document.getElementById('active-timestamp');
+            const optionPills = document.querySelectorAll('.option-pill');
+            
+            const btnSubmit = document.getElementById('btn-submit');
+            const btnSubmitText = document.getElementById('btn-submit-text');
+            const btnReset = document.getElementById('btn-reset');
+            const btnClearArchive = document.getElementById('btn-clear-archive');
+            
+            const archiveCardsList = document.getElementById('archive-cards-list');
+            const archiveBadge = document.getElementById('archive-badge');
+            
+            const timelineEmpty = document.getElementById('timeline-empty');
+            const timelineFlow = document.getElementById('timeline-flow');
+            
+            const toast = document.getElementById('toast');
+
+            // Telemetry count variables tracking current screen values for count animations
+            let activeMetrics = {
+                recognized: 0,
+                pending: 0,
+                categories: 0,
+                rate: 0
+            };
+
+            // --- TIME PARSERS ---
+            function parseRelativeTime(isoString) {
+                const elapsed = Math.floor((new Date() - new Date(isoString)) / 1000);
+                if (elapsed < 60) return 'Just now';
+                const minutes = Math.floor(elapsed / 60);
+                if (minutes < 60) return `${minutes}m ago`;
+                const hours = Math.floor(minutes / 60);
+                if (hours < 24) return `${hours}h ago`;
+                const days = Math.floor(hours / 24);
+                return `${days}d ago`;
+            }
+
+            function parseLocalTime(isoString) {
+                const date = new Date(isoString);
+                return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            }
+
+            // --- ANIMATED telemetry COUNTER UTIL ---
+            function animateNumber(targetId, from, to, suffix = '') {
+                const element = document.getElementById(targetId);
+                if (!element) return;
+                
+                if (from === to) {
+                    element.textContent = `${to}${suffix}`;
+                    return;
+                }
+
+                const duration = 500; // ms
+                let startTime = null;
+
+                function step(timestamp) {
+                    if (!startTime) startTime = timestamp;
+                    const progress = Math.min((timestamp - startTime) / duration, 1);
+                    const current = Math.floor(progress * (to - from) + from);
+                    element.textContent = `${current}${suffix}`;
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        element.textContent = `${to}${suffix}`;
+                    }
+                }
+                window.requestAnimationFrame(step);
+            }
+
+            // --- SESSION STORAGE CACHING ---
+            function fetchLocalState() {
+                try {
+                    const cachedContribs = localStorage.getItem('novaone_layer2_contributions');
+                    const cachedTimeline = localStorage.getItem('novaone_layer2_timeline');
+
+                    if (cachedContribs) {
+                        state.contributions = JSON.parse(cachedContribs);
+                    } else {
+                        state.contributions = [...systemSeeds];
+                    }
+
+                    state.timeline = cachedTimeline ? JSON.parse(cachedTimeline) : [];
+                } catch (e) {
+                    console.warn('Unable to access localStorage caching.', e);
+                    state.contributions = [...systemSeeds];
+                    state.timeline = [];
+                }
+            }
+
+            function commitLocalState() {
+                try {
+                    localStorage.setItem('novaone_layer2_contributions', JSON.stringify(state.contributions));
+                    localStorage.setItem('novaone_layer2_timeline', JSON.stringify(state.timeline));
+                } catch (e) {
+                    console.warn('Caching execution exception.', e);
+                }
+            }
+
+            // --- TOAST INTERACTION ---
+            let toastTimeout = null;
+            function displayToast() {
+                clearTimeout(toastTimeout);
+                toast.classList.remove('opacity-0', 'translate-y-12', 'pointer-events-none');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', 'translate-y-12', 'pointer-events-none');
+                }, 4000);
+            }
+
+            // --- RENDERING SUBSYSTEMS ---
+
+            // Re-render dashboard metrics
+            function calculateAndRenderMetrics() {
+                const total = state.contributions.length;
+                const recognizedList = state.contributions.filter(c => c.status === 'Recognized');
+                const pendingList = state.contributions.filter(c => c.status === 'Pending');
+                
+                // Active Categories inside Recognized elements
+                const categoriesCount = new Set(recognizedList.map(c => c.category)).size;
+
+                // Rate calculation
+                const targetRate = total > 0 ? Math.round((recognizedList.length / total) * 100) : 0;
+
+                // Fire metrics counting animations
+                animateNumber('metric-recognized', activeMetrics.recognized, recognizedList.length);
+                animateNumber('metric-pending', activeMetrics.pending, pendingList.length);
+                animateNumber('metric-categories', activeMetrics.categories, categoriesCount);
+                animateNumber('metric-rate', activeMetrics.rate, targetRate);
+
+                // Update baseline metrics tracking state
+                activeMetrics = {
+                    recognized: recognizedList.length,
+                    pending: pendingList.length,
+                    categories: categoriesCount,
+                    rate: targetRate
+                };
+            }
+
+            // Render Pending Queue (Left Panel)
+            function renderPendingQueue() {
+                pendingQueueList.innerHTML = '';
+                const pendingItems = state.contributions.filter(c => c.status === 'Pending');
+                queueBadge.textContent = pendingItems.length;
+
+                if (pendingItems.length === 0) {
+                    pendingQueueList.innerHTML = `
+                        <div class="p-8 text-center bg-panel border border-border border-dashed rounded-xl space-y-2">
+                            <p class="text-xs text-secondaryText">Pending Queue is empty.</p>
+                            <p class="text-[10px] text-accent/60 leading-normal">Every submission is currently fully validated.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                pendingItems.forEach(item => {
+                    const isSelected = state.selectedId === item.id;
+                    const card = document.createElement('div');
+                    
+                    // Card structure
+                    card.className = `p-5 bg-panel border ${isSelected ? 'border-accent bg-accent/[0.01]' : 'border-border'} hover:border-accent/40 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 transition-all duration-300 group cursor-pointer`;
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('tabindex', '0');
+                    card.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                    
+                    card.innerHTML = `
+                        <div class="space-y-1.5 flex-grow">
+                            <div class="flex items-center gap-2">
+                                <span class="text-lg">${item.emoji}</span>
+                                <span class="text-[10px] font-mono text-accent uppercase tracking-wider">${item.category}</span>
+                                <span class="text-[9px] font-mono px-2 py-0.5 rounded-full border border-yellow-500/20 bg-yellow-500/5 text-yellow-500/90 font-medium">Pending</span>
+                            </div>
+                            <h3 class="text-xs font-semibold text-white">${item.contributor}</h3>
+                            <p class="text-xs text-secondaryText font-light leading-relaxed max-w-lg">${item.description}</p>
+                            <div class="text-[9px] font-mono text-secondaryText/60 flex items-center gap-1.5">
+                                <span>SYSTEM LOGGED:</span>
+                                <span>${parseRelativeTime(item.submittedAt)}</span>
+                            </div>
+                        </div>
+                        <button type="button" tabindex="-1" class="px-4 py-2 text-[10px] font-mono uppercase tracking-widest rounded-lg border ${isSelected ? 'bg-accent/10 border-accent/30 text-accent shadow-[0_0_12px_rgba(0,210,255,0.1)]' : 'bg-black border-border text-secondaryText group-hover:text-white'} transition-all duration-200 pointer-events-none">
+                            Review
+                        </button>
+                    `;
+
+                    // Bind Selection Handlers
+                    const executeSelect = () => selectPendingContribution(item.id);
+                    card.addEventListener('click', executeSelect);
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            executeSelect();
+                        }
+                    });
+
+                    pendingQueueList.appendChild(card);
+                });
+            }
+
+            // Render Right Workspace Detail UI
+            function renderWorkspace() {
+                if (!state.selectedId) {
+                    workspaceActive.classList.add('hidden');
+                    workspaceEmpty.classList.remove('hidden');
+                    return;
+                }
+
+                workspaceEmpty.classList.add('hidden');
+                workspaceActive.classList.remove('hidden');
+
+                const item = state.contributions.find(c => c.id === state.selectedId);
+                if (!item) {
+                    state.selectedId = null;
+                    renderWorkspace();
+                    return;
+                }
+
+                // Inject Data parameters inside detail panels
+                activeEmoji.textContent = item.emoji;
+                activeCategory.textContent = item.category;
+                activeId.textContent = item.id;
+                activeContributor.textContent = item.contributor;
+                activeDescription.textContent = item.description;
+                activeTimestamp.textContent = parseRelativeTime(item.submittedAt);
+
+                // Sync and highlight selected option pills
+                optionPills.forEach(pill => {
+                    const opt = pill.getAttribute('data-option');
+                    if (state.selectedOption === opt) {
+                        pill.classList.add('border-accent', 'bg-accent/[0.02]', 'shadow-[0_0_15px_rgba(0,210,255,0.02)]');
+                        pill.classList.remove('border-border', 'bg-black');
+                    } else {
+                        pill.classList.remove('border-accent', 'bg-accent/[0.02]', 'shadow-[0_0_15px_rgba(0,210,255,0.02)]');
+                        pill.classList.add('border-border', 'bg-black');
+                    }
+                });
+
+                // Control Recognition trigger button availability
+                if (state.selectedOption) {
+                    btnSubmit.removeAttribute('disabled');
+                    btnSubmit.classList.add('border-accent/30', 'text-white', 'shadow-[0_0_15px_rgba(0,210,255,0.05)]');
+                    btnSubmit.classList.remove('text-secondaryText', 'border-border');
+                } else {
+                    btnSubmit.setAttribute('disabled', 'true');
+                    btnSubmit.classList.remove('border-accent/30', 'text-white', 'shadow-[0_0_15px_rgba(0,210,255,0.05)]');
+                    btnSubmit.classList.add('text-secondaryText', 'border-border');
+                }
+            }
+
+            // Render Recognized Archive Archive Section
+            function renderArchive() {
+                archiveCardsList.innerHTML = '';
+                const recognizedItems = state.contributions.filter(c => c.status === 'Recognized');
+                archiveBadge.textContent = recognizedItems.length;
+
+                if (recognizedItems.length === 0) {
+                    archiveCardsList.innerHTML = `
+                        <div class="p-8 text-center bg-panel border border-border border-dashed rounded-xl col-span-2 space-y-2">
+                            <p class="text-xs text-secondaryText">Recognized archive remains empty.</p>
+                            <p class="text-[10px] text-secondaryText/40 leading-normal">Perform recognition processing on the pending submissions queue.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                recognizedItems.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'p-5 bg-panel border border-border rounded-xl space-y-4 flex flex-col justify-between transition-all duration-300';
+                    
+                    const tagEmoji = optionEmojis[item.recognitionOption] || '✦';
+
+                    card.innerHTML = `
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center gap-4">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-base">${item.emoji}</span>
+                                    <span class="text-[10px] font-mono text-secondaryText uppercase tracking-wider">${item.category}</span>
+                                </div>
+                                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-accent/25 bg-accent/5 text-[9px] font-mono text-accent">
+                                    <span>${tagEmoji}</span>
+                                    <span class="uppercase font-medium">${item.recognitionOption}</span>
+                                </div>
+                            </div>
+                            <h4 class="text-xs font-semibold text-white">${item.contributor}</h4>
+                            <p class="text-xs text-secondaryText font-light leading-relaxed">${item.description}</p>
+                        </div>
+                        <div class="text-[9px] font-mono text-secondaryText/50 pt-2 border-t border-border flex justify-between items-center">
+                            <span>SUBMITTED: ${parseRelativeTime(item.submittedAt)}</span>
+                            <span>VERIFIED: ${parseLocalTime(item.recognizedAt)}</span>
+                        </div>
+                    `;
+
+                    archiveCardsList.appendChild(card);
+                });
+            }
+
+            // Render Live Chronological Telemetry Feed Logs
+            function renderTimeline() {
+                timelineList = document.getElementById('timeline-flow'); // Re-bind node in case of clear mutations
+                
+                if (state.timeline.length === 0) {
+                    timelineFlow.classList.add('hidden');
+                    timelineEmpty.classList.remove('hidden');
+                    return;
+                }
+
+                timelineEmpty.classList.add('hidden');
+                timelineFlow.classList.remove('hidden');
+                timelineFlow.innerHTML = '';
+
+                state.timeline.forEach(log => {
+                    const node = document.createElement('div');
+                    node.className = 'relative flex items-start gap-3 text-xs animate-fade-in-up';
+                    
+                    node.innerHTML = `
+                        <span class="absolute left-[-21px] top-1.5 w-2.5 h-2.5 rounded-full bg-accent border border-black shadow-[0_0_8px_rgba(0,210,255,0.5)]"></span>
+                        <div class="space-y-0.5">
+                            <p class="text-white font-light text-[11px] leading-relaxed">${log.message}</p>
+                            <span class="text-[9px] font-mono text-secondaryText/60 block">${parseLocalTime(log.timestamp)}</span>
+                        </div>
+                    `;
+                    timelineFlow.appendChild(node);
+                });
+            }
+
+            // --- CONTROLLERS ---
+
+            function selectPendingContribution(id) {
+                state.selectedId = id;
+                state.selectedOption = null; // Reset selection metrics upon active card adjustment
+                renderPendingQueue();
+                renderWorkspace();
+            }
+
+            function executeRecognitionProcess() {
+                if (!state.selectedId || !state.selectedOption) return;
+
+                const itemIndex = state.contributions.findIndex(c => c.id === state.selectedId);
+                if (itemIndex === -1) return;
+
+                // Enter Temporary Micro-interaction Loading State for 450ms
+                btnSubmit.setAttribute('disabled', 'true');
+                btnSubmitText.textContent = 'Committing Verification...';
+
+                setTimeout(() => {
+                    const originalObj = state.contributions[itemIndex];
+                    
+                    // Mutate state targets
+                    originalObj.status = 'Recognized';
+                    originalObj.recognitionOption = state.selectedOption;
+                    originalObj.recognizedAt = new Date().toISOString();
+
+                    // Generate Live Telemetry event entry
+                    const telemetryLog = {
+                        id: 't-' + Date.now(),
+                        message: `${originalObj.category} contribution by ${originalObj.contributor} recognized as "${state.selectedOption}".`,
+                        timestamp: new Date().toISOString()
+                    };
+                    state.timeline.unshift(telemetryLog);
+
+                    // Reset workspace configurations
+                    state.selectedId = null;
+                    state.selectedOption = null;
+
+                    // Sync state inside local storage session caches
+                    commitLocalState();
+
+                    // Complete visual component re-renders
+                    renderPendingQueue();
+                    renderWorkspace();
+                    renderArchive();
+                    renderTimeline();
+                    calculateAndRenderMetrics();
+
+                    // Play success notification feedback animations
+                    displayToast();
+                }, 450);
+            }
+
+            // --- USER INTERFACE EVENT LISTENERS ---
+
+            // Category options matrix click hooks
+            optionPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    state.selectedOption = pill.getAttribute('data-option');
+                    renderWorkspace();
+                });
+            });
+
+            // Action process triggers
+            btnSubmit.addEventListener('click', executeRecognitionProcess);
+
+            // Reset system default data parameters
+            btnReset.addEventListener('click', () => {
+                state.contributions = [...systemSeeds];
+                state.selectedId = null;
+                state.selectedOption = null;
+                commitLocalState();
+                
+                renderPendingQueue();
+                renderWorkspace();
+                renderArchive();
+                calculateAndRenderMetrics();
+            });
+
+            // Wipe historical logs database cache
+            btnClearArchive.addEventListener('click', () => {
+                // Clear state status elements on currently tracked contributions
+                state.contributions.forEach(c => {
+                    c.status = 'Pending';
+                    c.recognitionOption = null;
+                    c.recognizedAt = null;
+                });
+                state.selectedId = null;
+                state.selectedOption = null;
+                state.timeline = [];
+                commitLocalState();
+
+                renderPendingQueue();
+                renderWorkspace();
+                renderArchive();
+                renderTimeline();
+                calculateAndRenderMetrics();
+            });
+
+            // --- SYSTEM INITIALIZATION MATRIX ---
+            fetchLocalState();
+            renderPendingQueue();
+            renderWorkspace();
+            renderArchive();
+            renderTimeline();
+            calculateAndRenderMetrics();
+        });
+    </script>
+</body>
+</html>
